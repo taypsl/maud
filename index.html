@@ -100,18 +100,17 @@
                 <!-- Example: <source src="YOUR_MP3_URL_HERE.mp3" type="audio/mpeg"> -->
             </audio>
 
-            <!-- Subtle YouTube Embed Placeholder (Hidden until unlocked if used) -->
+            <!-- YouTube Embed Placeholder (Hidden until unlocked if used) -->
             <div id="youtube-container" class="hidden w-full max-w-md aspect-video rounded-xl overflow-hidden shadow-md border border-neutral-200 mt-4">
-                <!-- To use a YouTube video instead of an MP3, uncomment and replace VIDEO_ID below:
-                <iframe id="yt-iframe" class="w-full h-full" src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&enablejsapi=1" title="Birthday Song" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                -->
-                <div class="w-full h-full bg-offwhite flex flex-col items-center justify-center p-6 text-center text-neutral-500 text-xs space-y-2">
+                <iframe id="yt-iframe" class="w-full h-full" src="https://www.youtube.com/embed/dhdOPhTHeoE?autoplay=1&enablejsapi=1" title="Birthday Song" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+               
+                <!-- <div class="w-full h-full bg-offwhite flex flex-col items-center justify-center p-6 text-center text-neutral-500 text-xs space-y-2">
                     <svg class="w-8 h-8 text-neutral-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
                     </svg>
                     <p class="font-medium text-neutral-700">Audio Ready</p>
                     <p>Drop your MP3 URL into the <code>&lt;audio&gt;</code> tag or uncomment the YouTube embed in the HTML code.</p>
-                </div>
+                </div> -->
             </div>
         </div>
 
@@ -137,12 +136,13 @@
             <!-- Edit Mode: Paste your lyrics and wrap clue letters in [brackets] -->
             <div id="lyrics-editor" class="hidden space-y-4">
                 <p class="text-xs text-neutral-500 leading-relaxed">
-                    Paste your own lines below and wrap each secret clue letter in brackets like <code class="bg-neutral-100 px-1.5 py-0.5 rounded text-accent font-mono">[T]</code>. They will automatically highlight in vibrant coral-red.
+                    <!-- Paste your own lines below and wrap each secret clue letter in brackets like <code class="bg-neutral-100 px-1.5 py-0.5 rounded text-accent font-mono">[T]</code>. They will automatically highlight in vibrant coral-red. -->
                 </p>
                 <textarea id="lyrics-input" rows="6" 
                     class="w-full p-4 text-sm font-mono bg-offwhite border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-neutral-300 text-neutral-800"
                     placeholder="Paste lyrics here with [L] brackets around clue letters..."></textarea>
                 <div class="flex justify-end gap-3">
+                    <div style="color:red">RIBBON</div>
                     <button onclick="saveLyrics()" 
                         class="px-5 py-2 bg-neutral-900 text-white text-xs font-medium rounded-full hover:bg-neutral-800 transition-colors">
                         Save &amp; Preview
@@ -150,19 +150,7 @@
                 </div>
             </div>
 
-            <!-- Subtle Toggleable Hint Button -->
-            <div class="mt-12 pt-6 border-t border-neutral-100 flex flex-col items-center">
-                <button id="hint-btn" onclick="toggleHint()" 
-                    class="text-xs font-mono uppercase tracking-widest text-neutral-400 hover:text-accent transition-colors flex items-center gap-2 py-2 px-4 rounded-full hover:bg-accent/5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <span id="hint-btn-text">Need a hint?</span>
-                </button>
-                <p id="hint-text" class="hidden mt-3 text-sm text-neutral-500 text-center italic max-w-md fade-in">
-                    Read the highlighted letters in order to find where the key is hiding.
-                </p>
-            </div>
+            
         </section>
 
     </main>
@@ -178,8 +166,30 @@
          * Replace or use the built-in "Edit Text" button to paste the full verse
          * with brackets around the letters spelling "THE KEY IS IN THE RIBBON".
          */
-        let rawLyrics = `You say it's your bir[T]hday
-It's my birt[H]day too, y[E]ah...`;
+        let rawLyrics = `They say it's your bir[T]hday
+Well, it's my birt[H]day too, y[E]ah
+They say it's your birthday
+We're gonna have a gооd time
+I'm glad it's your birthday
+Happy birthday to you.
+Yes, we're going to a party, party
+Yes, we're going to a party, party
+Yes, we're going to a party, party
+I would li[K]e you to danc[E] (birthda[Y])
+Take a cha-cha-cha-chance (birthday)
+I would l[I]ke you to dance (birthday)
+Dance
+I would like you to dance (birthday)
+Take a cha-cha-cha-chance (birthday)
+I would like you to dance (birthday)
+Oh, dance, dance
+They [S]ay [I]t's your birthday
+Well, it's my birthday too, yeah
+They say it's your birthday
+We're go[N]na have a good [T]ime
+I'm glad it's your birt[H]day
+Happy birthday to you!
+- T[H]e B[E]atles`;
 
         /**
          * Parses the raw text, safely escapes HTML, and converts [X] into highlighted spans.
