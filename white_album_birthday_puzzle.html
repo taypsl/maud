@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The BEATLES — Birthday Puzzle</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter & Playfair/Space Mono fonts for clean minimalist typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        offwhite: '#F3F1EC',
+                        accent: '#E11D48', // Vibrant coral-red accent for clue letters
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle paper texture and White Album embossed typography feel */
+        body {
+            background-color: #FAF9F6;
+            color: #1A1A1A;
+            -webkit-font-smoothing: antialiased;
+        }
+        .embossed-title {
+            letter-spacing: 0.08em;
+            color: #1F1F1F;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        .clue-letter {
+            color: #E11D48;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .clue-letter:hover {
+            transform: scale(1.15);
+        }
+        /* Smooth fade-in animation for unlocking the clue */
+        .fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between px-6 py-10 sm:py-16 selection:bg-accent/20">
+
+    <!-- Top Header: Minimalist White Album Style -->
+    <header class="w-full max-w-2xl mx-auto flex flex-col items-center text-center relative">
+        <!-- Serial Number (Subtle White Album Nod) -->
+        <div class="w-full flex justify-between items-center text-[11px] font-mono tracking-widest text-neutral-400 uppercase mb-8">
+            <span>Side 3 • Track 1</span>
+            <span>No. 00001968</span>
+        </div>
+
+        <h1 class="embossed-title text-3xl sm:text-5xl font-semibold tracking-tight mb-2">
+            The <span class="font-bold tracking-wider">BEATLES</span>
+        </h1>
+        <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-neutral-400 font-light">
+            Birthday Edition
+        </p>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="w-full max-w-2xl mx-auto flex-grow flex flex-col items-center justify-center my-10">
+
+        <!-- Play / Unlock Button Section -->
+        <div id="unlock-section" class="w-full flex flex-col items-center text-center space-y-6">
+            <p class="text-sm text-neutral-500 max-w-sm leading-relaxed">
+                A secret message is hidden inside this record. Turn up your volume and press play to unlock the clue.
+            </p>
+            
+            <button id="play-unlock-btn" onclick="unlockAndPlay()" 
+                class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-neutral-900 text-white rounded-full text-sm font-medium tracking-wide shadow-lg hover:bg-neutral-800 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 focus:ring-offset-cream">
+                <!-- Play Icon SVG -->
+                <svg class="w-4 h-4 fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span>Play Birthday Song &amp; Unlock Clue</span>
+            </button>
+
+            <!-- Optional Audio Element: Replace src with your own MP3 URL -->
+            <audio id="birthday-audio" preload="auto" loop>
+                <!-- Example: <source src="YOUR_MP3_URL_HERE.mp3" type="audio/mpeg"> -->
+            </audio>
+
+            <!-- Subtle YouTube Embed Placeholder (Hidden until unlocked if used) -->
+            <div id="youtube-container" class="hidden w-full max-w-md aspect-video rounded-xl overflow-hidden shadow-md border border-neutral-200 mt-4">
+                <!-- To use a YouTube video instead of an MP3, uncomment and replace VIDEO_ID below:
+                <iframe id="yt-iframe" class="w-full h-full" src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&enablejsapi=1" title="Birthday Song" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                -->
+                <div class="w-full h-full bg-offwhite flex flex-col items-center justify-center p-6 text-center text-neutral-500 text-xs space-y-2">
+                    <svg class="w-8 h-8 text-neutral-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                    </svg>
+                    <p class="font-medium text-neutral-700">Audio Ready</p>
+                    <p>Drop your MP3 URL into the <code>&lt;audio&gt;</code> tag or uncomment the YouTube embed in the HTML code.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centerpiece Clue Card (Revealed after clicking Play/Unlock) -->
+        <section id="clue-card" class="hidden w-full bg-white border border-neutral-200/80 rounded-2xl shadow-sm p-8 sm:p-12 mt-6 relative fade-in">
+            
+            <!-- Card Top Bar with Edit Toggle -->
+            <div class="flex justify-between items-center mb-8 pb-4 border-b border-neutral-100">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
+                    The Clue
+                </span>
+                <button id="edit-toggle-btn" onclick="toggleEditMode()" 
+                    class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 hover:text-neutral-800 transition-colors underline underline-offset-4">
+                    Edit Text
+                </button>
+            </div>
+
+            <!-- Display Mode: Renders bracketed letters [L] in vibrant accent color -->
+            <div id="lyrics-display" class="text-center space-y-4 text-xl sm:text-2xl font-light leading-relaxed tracking-wide text-neutral-700 select-text">
+                <!-- Populated dynamically by JavaScript -->
+            </div>
+
+            <!-- Edit Mode: Paste your lyrics and wrap clue letters in [brackets] -->
+            <div id="lyrics-editor" class="hidden space-y-4">
+                <p class="text-xs text-neutral-500 leading-relaxed">
+                    Paste your own lines below and wrap each secret clue letter in brackets like <code class="bg-neutral-100 px-1.5 py-0.5 rounded text-accent font-mono">[T]</code>. They will automatically highlight in vibrant coral-red.
+                </p>
+                <textarea id="lyrics-input" rows="6" 
+                    class="w-full p-4 text-sm font-mono bg-offwhite border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-neutral-300 text-neutral-800"
+                    placeholder="Paste lyrics here with [L] brackets around clue letters..."></textarea>
+                <div class="flex justify-end gap-3">
+                    <button onclick="saveLyrics()" 
+                        class="px-5 py-2 bg-neutral-900 text-white text-xs font-medium rounded-full hover:bg-neutral-800 transition-colors">
+                        Save &amp; Preview
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subtle Toggleable Hint Button -->
+            <div class="mt-12 pt-6 border-t border-neutral-100 flex flex-col items-center">
+                <button id="hint-btn" onclick="toggleHint()" 
+                    class="text-xs font-mono uppercase tracking-widest text-neutral-400 hover:text-accent transition-colors flex items-center gap-2 py-2 px-4 rounded-full hover:bg-accent/5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="hint-btn-text">Need a hint?</span>
+                </button>
+                <p id="hint-text" class="hidden mt-3 text-sm text-neutral-500 text-center italic max-w-md fade-in">
+                    Read the highlighted letters in order to find where the key is hiding.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="w-full max-w-2xl mx-auto text-center text-[11px] font-mono text-neutral-400 tracking-wider">
+        <p>Scan • Listen • Decode</p>
+    </footer>
+
+    <script>
+        /**
+         * Default short placeholder lines with sample [bracketed] clue letters.
+         * Replace or use the built-in "Edit Text" button to paste the full verse
+         * with brackets around the letters spelling "THE KEY IS IN THE RIBBON".
+         */
+        let rawLyrics = `You say it's your bir[T]hday
+It's my birt[H]day too, y[E]ah...`;
+
+        /**
+         * Parses the raw text, safely escapes HTML, and converts [X] into highlighted spans.
+         */
+        function renderLyrics(text) {
+            const display = document.getElementById('lyrics-display');
+            const lines = text.split('\n');
+            
+            display.innerHTML = lines.map(line => {
+                // Escape basic HTML characters first to prevent injection
+                const safeLine = line
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+                
+                // Replace [letter] with highlighted span
+                const highlighted = safeLine.replace(/\[([^\]]+)\]/g, '<span class="clue-letter">$1</span>');
+                return `<p>${highlighted || '&nbsp;'}</p>`;
+            }).join('');
+        }
+
+        /**
+         * Unlocks the Clue Card and attempts to play the audio element.
+         */
+        function unlockAndPlay() {
+            const audio = document.getElementById('birthday-audio');
+            const unlockBtn = document.getElementById('play-unlock-btn');
+            const clueCard = document.getElementById('clue-card');
+            const ytContainer = document.getElementById('youtube-container');
+
+            // Attempt audio playback if a source is provided
+            if (audio && audio.querySelector('source')) {
+                audio.play().catch(err => {
+                    console.log('Audio playback blocked or missing source:', err);
+                });
+            }
+
+            // Update button state to show it's unlocked
+            unlockBtn.innerHTML = `
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Clue Unlocked</span>
+            `;
+            unlockBtn.classList.replace('bg-neutral-900', 'bg-neutral-800');
+
+            // Show the Clue Card and YouTube placeholder area
+            clueCard.classList.remove('hidden');
+            ytContainer.classList.remove('hidden');
+
+            // Smooth scroll down to the clue on mobile devices
+            setTimeout(() => {
+                clueCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 150);
+        }
+
+        /**
+         * Toggles between the formatted Clue Display and the Edit textarea.
+         */
+        function toggleEditMode() {
+            const display = document.getElementById('lyrics-display');
+            const editor = document.getElementById('lyrics-editor');
+            const input = document.getElementById('lyrics-input');
+            const btn = document.getElementById('edit-toggle-btn');
+
+            const isEditing = !editor.classList.contains('hidden');
+            if (isEditing) {
+                editor.classList.add('hidden');
+                display.classList.remove('hidden');
+                btn.textContent = 'Edit Text';
+            } else {
+                input.value = rawLyrics;
+                display.classList.add('hidden');
+                editor.classList.remove('hidden');
+                btn.textContent = 'Cancel';
+            }
+        }
+
+        /**
+         * Saves the updated lyrics from the textarea and re-renders the highlights.
+         */
+        function saveLyrics() {
+            const input = document.getElementById('lyrics-input');
+            rawLyrics = input.value;
+            renderLyrics(rawLyrics);
+            toggleEditMode();
+        }
+
+        /**
+         * Toggles the visibility of the subtle hint message.
+         */
+        function toggleHint() {
+            const hintText = document.getElementById('hint-text');
+            const hintBtnText = document.getElementById('hint-btn-text');
+            const isHidden = hintText.classList.contains('hidden');
+
+            if (isHidden) {
+                hintText.classList.remove('hidden');
+                hintBtnText.textContent = 'Hide hint';
+            } else {
+                hintText.classList.add('hidden');
+                hintBtnText.textContent = 'Need a hint?';
+            }
+        }
+
+        // Initial render on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderLyrics(rawLyrics);
+        });
+    </script>
+</body>
+</html>
